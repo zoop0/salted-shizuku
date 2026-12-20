@@ -347,10 +347,10 @@ fun ActivationScreen(onBack: () -> Unit) {
                                 }
                             }
                         }
-                        ActivationChoiceRow("终端激活", selectedMode == ActivationMode.TERMINAL, null, {
-                            mode = ActivationMode.TERMINAL.name
-                        }, enabled = android.os.Build.VERSION.SDK_INT < 30)
                     }
+                    ActivationChoiceRow("终端激活", selectedMode == ActivationMode.TERMINAL, null, {
+                        mode = ActivationMode.TERMINAL.name
+                    }, enabled = android.os.Build.VERSION.SDK_INT < 30)
                     ActivationChoiceRow("电脑 ADB", selectedMode == ActivationMode.COMPUTER, computerExpanded, { computerExpanded = !computerExpanded })
                     if (computerExpanded) {
                         ActivationSubChoice("电脑终端激活", selectedMode == ActivationMode.COMPUTER && computerMethod == "TERMINAL") {
