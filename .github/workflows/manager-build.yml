@@ -18,6 +18,7 @@ concurrency:
 
 jobs:
   build-manager:
+    needs: validate-manager
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
