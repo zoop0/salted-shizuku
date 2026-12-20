@@ -333,22 +333,24 @@ fun ActivationScreen(onBack: () -> Unit) {
         ) {
             if (!showActivationDetails) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    ActivationChoiceRow("无线调试", selectedMode == ActivationMode.WIRELESS, wirelessExpanded, { wirelessExpanded = !wirelessExpanded })
-                    if (wirelessExpanded) {
-                        ActivationSubChoice("调试激活", selectedMode == ActivationMode.WIRELESS && wirelessFlow == "FIRST") {
-                            mode = ActivationMode.WIRELESS.name
-                            wirelessFlow = "FIRST"
-                        }
-                        if (wirelessPaired) {
-                            ActivationSubChoice("免调试激活", selectedMode == ActivationMode.WIRELESS && wirelessFlow == "QUICK") {
+                    if (android.os.Build.VERSION.SDK_INT >= 30) {
+                        ActivationChoiceRow("无线调试", selectedMode == ActivationMode.WIRELESS, wirelessExpanded, { wirelessExpanded = !wirelessExpanded })
+                        if (wirelessExpanded) {
+                            ActivationSubChoice("调试激活", selectedMode == ActivationMode.WIRELESS && wirelessFlow == "FIRST") {
                                 mode = ActivationMode.WIRELESS.name
-                                wirelessFlow = "QUICK"
+                                wirelessFlow = "FIRST"
+                            }
+                            if (wirelessPaired) {
+                                ActivationSubChoice("免调试激活", selectedMode == ActivationMode.WIRELESS && wirelessFlow == "QUICK") {
+                                    mode = ActivationMode.WIRELESS.name
+                                    wirelessFlow = "QUICK"
+                                }
                             }
                         }
+                        ActivationChoiceRow("终端激活", selectedMode == ActivationMode.TERMINAL, null, {
+                            mode = ActivationMode.TERMINAL.name
+                        }, enabled = android.os.Build.VERSION.SDK_INT < 30)
                     }
-                    ActivationChoiceRow("终端激活", selectedMode == ActivationMode.TERMINAL, null, {
-                        mode = ActivationMode.TERMINAL.name
-                    }, enabled = android.os.Build.VERSION.SDK_INT < 30)
                     ActivationChoiceRow("电脑 ADB", selectedMode == ActivationMode.COMPUTER, computerExpanded, { computerExpanded = !computerExpanded })
                     if (computerExpanded) {
                         ActivationSubChoice("电脑终端激活", selectedMode == ActivationMode.COMPUTER && computerMethod == "TERMINAL") {
