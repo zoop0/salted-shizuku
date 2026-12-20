@@ -77,7 +77,7 @@ private enum class ActivationMode { WIRELESS, TERMINAL, COMPUTER, ROOT }
 @Composable
 fun ActivationScreen(onBack: () -> Unit) {
     val context = LocalContext.current
-    var mode by rememberSaveable { mutableStateOf(ActivationMode.WIRELESS.name) }
+    var mode by rememberSaveable { mutableStateOf(if (android.os.Build.VERSION.SDK_INT >= 30) ActivationMode.WIRELESS.name else ActivationMode.TERMINAL.name) }
     var wirelessFlow by rememberSaveable { mutableStateOf("FIRST") }
     var showActivationDetails by rememberSaveable { mutableStateOf(false) }
     var wirelessExpanded by rememberSaveable { mutableStateOf(true) }
